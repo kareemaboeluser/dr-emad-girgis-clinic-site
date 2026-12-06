@@ -1,52 +1,151 @@
 import React from 'react';
-import { Site, Cfg } from './common';
-import emad from './photos/emad.jpg';
+import statue from './assets/statue.jpg';
 
-const cfg: Cfg = {
-  theme: { bg: '#fffaf3', ink: '#1b2a1f', ink2: '#5d6b60', a: '#ea580c', a2: '#16a34a', soft: '#fff1e2', card: '#ffffff', line: '#ea580c26', r: '22px', onA: '#ffffff' },
-  layout: 'split',
-  scene: { type: 'gauge', count: 37 },
-  name: 'أ.د. عماد جرجس كامل',
-  role: 'مركز علاج السمنة والنحافة',
-  kicker: 'ميدان الساعة، المنيا',
-  intro: 'مركز متخصص في علاج السمنة والنحافة، ببرنامج يجمع الرجيم والعلاج بالإبر الصينية والمتابعة، على أساس علمي من جامعة أبردين في بريطانيا وجامعة المنيا.',
-  stats: [
-    { n: '٢٠٠١', l: 'دكتوراه علاج السمنة، جامعة أبردين' },
-    { n: '٤ جلسات', l: 'إبر صينية على شهرين' },
-    { n: '١٠ - ٦', l: 'مواعيد العمل اليومية' },
-  ],
-  marquee: ['علاج السمنة', 'النحافة', 'الإبر الصينية', 'رجيم ومتابعة', 'أبحاث منشورة', 'ميدان الساعة، المنيا'],
-  servicesTitle: 'البرنامج العلاجي',
-  services: [
-    { t: 'علاج السمنة', d: 'برنامج تخسيس مع متابعة، على أساس دكتوراه في علاج السمنة من جامعة أبردين.', tag: 'OBESITY' },
-    { t: 'العلاج بالإبر الصينية', d: 'جلسة من إبر في البطن والساقين، بدون ألم، ٢٠ دقيقة، تتكرر كل أسبوعين لـ ٤ جلسات خلال شهرين، ويفضل تبدأ مع بداية الرجيم.', tag: 'ACUPUNCTURE' },
-    { t: 'النحافة', d: 'تقييم ومتابعة لحالات النحافة.', tag: 'UNDERWEIGHT' },
-    { t: 'أبحاث منشورة', d: 'أبحاث علمية منشورة في مجلات مصرية وعالمية.', tag: 'RESEARCH' },
-  ],
-  about: {
-    title: 'عن الدكتور',
-    lines: [
-      'أستاذ (م) الصحة العامة بكلية الطب، جامعة المنيا.',
-      'بكالوريوس الطب والجراحة سنة ١٩٨٩.',
-      'ماجستير الصحة العامة من جامعة المنيا سنة ١٩٩٤.',
-      'دبلوم العلاج بالإبر الصينية من جامعة بكين، الصين، سنة ١٩٩٩.',
-      'دكتوراه في علاج السمنة من جامعة أبردين، بريطانيا، سنة ٢٠٠١.',
-      'أبحاث علمية منشورة في المجلات العلمية المصرية والعالمية.',
-    ],
-  },
-  hours: [
-    { d: 'الاثنين - السبت', t: '١٠ صباحاً - ٦ مساءً' },
-    { d: 'الأحد', t: 'مغلق' },
-  ],
-  places: [
-    { t: 'العنوان', a: '١٢ شارع الجيش، ميدان الساعة، المنيا.' },
-  ],
-  contacts: [
-    { l: 'تليفون', v: '086 237 6383', href: 'tel:+20862376383' },
-    { l: 'إيميل', v: 'emad.kamel@mu.edu.eg', href: 'mailto:emad.kamel@mu.edu.eg' },
-  ],
-  cta: { l: 'اتصل بالمركز', href: 'tel:+20862376383' },
-  photos: [{ src: emad, alt: 'أ.د. عماد جرجس كامل' }],
-  sourceLine: 'تصميم عرض غير رسمي. البيانات من الموقع القديم للمركز.',
-};
-export function App() { return <Site c={cfg} />; }
+const TEL = 'tel:+20862376383';
+
+const record: { y: string; t: string; s: string }[] = [
+  { y: '1989', t: 'بكالوريوس الطب والجراحة', s: '' },
+  { y: '1994', t: 'ماجستير الصحة العامة', s: 'جامعة المنيا' },
+  { y: '1999', t: 'دبلوم العلاج بالإبر الصينية', s: 'جامعة بكين، الصين' },
+  { y: '2001', t: 'دكتوراة في علاج السمنة', s: 'جامعة أبردين، بريطانيا' },
+];
+
+const days = [
+  ['الاثنين', '١٠ ص – ٦ م'],
+  ['الثلاثاء', '١٠ ص – ٦ م'],
+  ['الأربعاء', '١٠ ص – ٦ م'],
+  ['الخميس', '١٠ ص – ٦ م'],
+  ['الجمعة', '١٠ ص – ٦ م'],
+  ['السبت', '١٠ ص – ٦ م'],
+  ['الأحد', 'مغلق'],
+];
+
+export function App() {
+  return (
+    <div className="page">
+      <header className="bar">
+        <div className="wrap bar-in">
+          <p className="bar-name">مركز علاج السمنة والنحافة</p>
+          <a className="bar-tel" href={TEL} dir="ltr">
+            086 237 6383
+          </a>
+        </div>
+      </header>
+
+      <section className="hero wrap">
+        <div className="hero-copy">
+          <p className="eyebrow">ميدان الساعة — المنيا</p>
+          <h1 className="name">أ.د. عماد جرجس كامل</h1>
+          <p className="role">
+            أستاذ (م) الصحة العامة بكلية الطب — جامعة المنيا، ومتخصص في علاج السمنة والنحافة.
+          </p>
+          <p className="addr">١٢ شارع الجيش، ميدان الساعة، المنيا، جمهورية مصر العربية.</p>
+          <div className="cta">
+            <a className="btn" href={TEL}>
+              تليفون العيادة
+            </a>
+            <a className="link" href="mailto:emad.kamel@mu.edu.eg" dir="ltr">
+              emad.kamel@mu.edu.eg
+            </a>
+          </div>
+        </div>
+        <figure className="plate">
+          <img src={statue} alt="تمثال برونزي صيني من أسرة مينج عليه خطوط العلاج بالإبر ونقاطها." />
+          <figcaption>
+            تمثال برونزي صيني من أسرة مينج تُعلَّم عليه خطوط الإبر ونقاطها — صورة من ويكيميديا كومنز،
+            رخصة CC0، وليست من العيادة.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="rec wrap">
+        <div className="sec-head">
+          <h2>السجل</h2>
+          <p className="sec-note">كما ورد في موقع المركز</p>
+        </div>
+        <ul className="years">
+          {record.map((r) => (
+            <li key={r.y}>
+              <span className="yr" dir="ltr">
+                {r.y}
+              </span>
+              <span className="yr-t">{r.t}</span>
+              <span className="yr-s">{r.s}</span>
+            </li>
+          ))}
+          <li className="now">
+            <span className="yr" aria-hidden="true">
+              —
+            </span>
+            <span className="yr-t">أستاذ (م) الصحة العامة بكلية الطب</span>
+            <span className="yr-s">جامعة المنيا</span>
+          </li>
+        </ul>
+      </section>
+
+      <section className="treat wrap">
+        <div className="sec-head">
+          <h2>العلاج بالإبر الصينية</h2>
+        </div>
+        <div className="treat-in">
+          <p className="lead">
+            تعتبر الإبر الصينية عاملًا مساعدًا قويًا للتخسيس في حالة الالتزام بالرجيم.
+          </p>
+          <p className="body">
+            جلسة الإبر تتكون من إبر تدخل في البطن والساقين، بدون أي ألم، ولمدة ٢٠ دقيقة فقط، وتتكرر
+            الجلسة كل أسبوعين لمدة ٤ جلسات خلال شهرين.
+          </p>
+        </div>
+      </section>
+
+      <section className="when wrap">
+        <div className="sec-head">
+          <h2>المواعيد</h2>
+          <p className="sec-note">من ١٠ صباحًا إلى ٦ مساءً</p>
+        </div>
+        <ul className="days">
+          {days.map(([d, t]) => (
+            <li key={d} className={t === 'مغلق' ? 'closed' : ''}>
+              <span className="d-name">{d}</span>
+              <span className="d-time">{t}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="links wrap">
+        <h2>على الشبكة</h2>
+        <ul>
+          <li>
+            <span>الأبحاث المنشورة</span>
+            <a href="https://scholar.google.com.eg/citations?user=_SEWPl0AAAAJ">
+              صفحته على Google Scholar
+            </a>
+          </li>
+          <li>
+            <span>الموقع الرسمي كعضو هيئة تدريس</span>
+            <a href="http://med.minia.edu.eg/Staff/emad.kamel/Pages/Emad%20Girgis%20Kamel.aspx">
+              كلية الطب — جامعة المنيا
+            </a>
+          </li>
+          <li>
+            <span>البريد</span>
+            <a href="mailto:emad.kamel@mu.edu.eg" dir="ltr">
+              emad.kamel@mu.edu.eg
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <footer className="foot">
+        <div className="wrap foot-in">
+          <p className="f-name">أ.د. عماد جرجس كامل — مركز علاج السمنة والنحافة، المنيا</p>
+          <p className="f-note">
+            صفحة عرض غير رسمية لتصميم مقترح، وليست الموقع الرسمي للمركز. البيانات منقولة من موقعه
+            القديم (© ٢٠١٥).
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
