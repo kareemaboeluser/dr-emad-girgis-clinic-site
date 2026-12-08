@@ -2,3 +2,6 @@
 
 /* qa-typo */
 .eyebrow{letter-spacing:normal!important}
+
+/* arabic tracking: elements measured live with non-zero tracking */
+.bar-name{letter-spacing:normal!important}
